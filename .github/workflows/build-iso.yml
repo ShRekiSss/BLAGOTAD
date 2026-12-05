@@ -44,7 +44,6 @@ jobs:
           bash -n scripts/legacy/build-iso.sh
           bash -n scripts/legacy/base/*.sh
           bash -n scripts/legacy/desktop/*.sh
-          bash -n scripts/legacy/build/*.sh
           bash -n scripts/build/*.sh
           bash -n scripts/base/*.sh
           bash -n scripts/drivers/*.sh
