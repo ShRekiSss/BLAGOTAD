@@ -37,6 +37,7 @@
         legacy-lite legacy-full-vibe legacy-check legacy-check-mini legacy-upgrade \
         bsd bsd-setup bsd-customize bsd-packages bsd-drop bsd-slim bsd-soft bsd-build \
         clean help \
+        svyatos svyatos-arch svyatos-mini typicon synodik install-ustav \
         full full-keep mini mini-keep lite full-vibe check check-mini upgrade
 
 # Основная цель по умолчанию
@@ -82,6 +83,34 @@ wizard:
 	@echo ""
 	@echo "Или напрямую:"
 	@echo "  sudo /usr/local/bin/vibe-wizard"
+
+# ============================================================
+# СвятOS: канонические чины (догматы 1-5)
+# ============================================================
+
+# Освящённая сборка: Arch + KDE Plasma 6 + канон СвятOS
+svyatos-arch: arch
+	@echo "☦ СвятOS: сборка освящена."
+
+svyatos-mini: arch-mini
+	@echo "☦ СвятOS: аскетичная редакция готова."
+
+svyatos: svyatos-arch
+
+# Типикон — единственный вратарь зависимостей
+typicon:
+	@bash $(ROOT)/scripts/system/typicon.sh $(ARGS)
+
+# Синодик — покаянное чтение падений
+synodik:
+	@bash $(ROOT)/scripts/system/synodik.sh $(N)
+
+# Водружение чинов в /usr/local/bin
+install-ustav:
+	@install -Dm755 $(ROOT)/scripts/system/typicon.sh /usr/local/bin/typicon
+	@install -Dm755 $(ROOT)/scripts/system/synodik.sh /usr/local/bin/synodik
+	@install -Dm755 $(ROOT)/scripts/system/isprosit-blagoslovenie.sh /usr/local/bin/isprosit-blagoslovenie
+	@echo "☦ Чины СвятOS водружены. Испроси благословение: sudo make install-ustav"
 
 # ============================================================
 # Legacy: Ubuntu-редакции (Full / Minimal / Lite)
@@ -202,14 +231,21 @@ upgrade: legacy-upgrade
 # Очистка артефактов сборки
 clean:
 	@echo "🧹 Очистка артефактов сборки..."
-	sudo rm -rf $(ROOT)/build/ $(ROOT)/build-minimal/ 2>/dev/null || true
-	sudo rm -rf /srv/vibe-iso /srv/vibe-iso-work 2>/dev/null || true
-	rm -rf $(ROOT)/out/ 2>/dev/null || true
+	bash $(ROOT)/scripts/system/isprosit-blagoslovenie.sh rm -rf $(ROOT)/build/ $(ROOT)/build-minimal/ || true
+	bash $(ROOT)/scripts/system/isprosit-blagoslovenie.sh rm -rf /srv/vibe-iso /srv/vibe-iso-work || true
+	bash $(ROOT)/scripts/system/isprosit-blagoslovenie.sh rm -rf $(ROOT)/out/ || true
 	@echo "✅ Очистка завершена"
 
 # Справка
 help:
-	@echo "VibeCode OS / VibeLinux — Сборка ISO-образов"
+	@echo "СвятOS (каноническая линия BLAGOTAD) — Сборка ISO-образов"
+	@echo ""
+	@echo "☦ Чины СвятOS:"
+	@echo "  make svyatos         - освящённая сборка (Arch + Plasma 6)"
+	@echo "  make svyatos-mini    - аскетичная CLI-редакция"
+	@echo "  make typicon ARGS=.. - вратарь зависимостей"
+	@echo "  make synodik N=50    - покаянное чтение падений"
+	@echo "  make install-ustav   - водружение чинов (sudo)"
 	@echo ""
 	@echo "Основная линия (Arch Linux + KDE Plasma 6):"
 	@echo "  make arch       - сборка ISO"

@@ -1,0 +1,14 @@
+[Icon Theme]
+Name=Афон (Afon)
+Name[ru]=Афон — золочёные иконки СвятOS
+Comment=Gold-leaf icon pack of the Holy Mountain
+Comment[ru]=Золочёные иконки: папки-ковчежцы, корзина-чаша
+Inherits=breeze
+Directories=scalable
+
+[scalable]
+Size=64
+Type=Scalable
+MinSize=16
+MaxSize=256
+Context=Any

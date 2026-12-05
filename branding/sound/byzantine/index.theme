@@ -1,0 +1,14 @@
+[Sound Theme]
+Name=Византийский звон
+Name[ru]=Византийский звон — кампан, било и знаменное пение
+Comment=Svjatos liturgical sound scheme
+Comment[ru]=Литургическая звуковая схема СвятOS
+
+[Sounds]
+login=login-chant.wav
+logout=candle-trash.wav
+notification=campan-notification.wav
+error=bilo-error.wav
+warning=bilo-error.wav
+trash=candle-trash.wav
+shutdown=candle-trash.wav

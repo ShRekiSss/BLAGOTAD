@@ -1,0 +1,14 @@
+[Desktop Entry]
+Name=Цифровые Чётки
+Name[ru]=Цифровые Чётки
+Comment=Счётчик нажатий: F5, коммиты, молитвы
+Type=Service
+ServiceTypes=Plasma/Applet
+X-KDE-ServiceTypes=Plasma/Applet
+X-Plasma-API=declarativescript
+X-Plasma-MainScript=ui/main.qml
+X-KDE-PluginInfo-Author=СвятOS
+X-KDE-PluginInfo-Name=org.svyatos.chotki
+X-KDE-PluginInfo-Version=1.0
+X-KDE-PluginInfo-License=GPL-3.0
+X-KDE-PluginInfo-EnabledByDefault=true

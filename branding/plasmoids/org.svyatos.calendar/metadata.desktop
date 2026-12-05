@@ -1,0 +1,14 @@
+[Desktop Entry]
+Name=Православный Календарь
+Name[ru]=Православный Календарь
+Comment=День по церковному календарю и житие святого
+Type=Service
+ServiceTypes=Plasma/Applet
+X-KDE-ServiceTypes=Plasma/Applet
+X-Plasma-API=declarativescript
+X-Plasma-MainScript=ui/main.qml
+X-KDE-PluginInfo-Author=СвятOS
+X-KDE-PluginInfo-Name=org.svyatos.calendar
+X-KDE-PluginInfo-Version=1.0
+X-KDE-PluginInfo-License=GPL-3.0
+X-KDE-PluginInfo-EnabledByDefault=true

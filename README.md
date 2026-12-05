@@ -1,3 +1,11 @@
+### ☦ СвятOS (каноническая линия BLAGOTAD)
+
+**СвятOS** — освящённая редакция BLAGOTAD: тот же собор, но по уставу — свободные репозитории, аскеза, Синодик, Типикон и Испрошение Архиерейского Благословения. См. [Устав](docs/SVYATOS-USTAV.md).
+
+Канонические чины: `make svyatos`, `make typicon ARGS="-S mesa"`, `make synodik N=50`, `sudo make install-ustav`. Главный образ — `branding/logos/blagodat.png`.
+
+---
+
 ### VibeLinux
 
 **VibeLinux** — Linux-дистрибутив для вайбкодинга и AI-разработки из коробки.

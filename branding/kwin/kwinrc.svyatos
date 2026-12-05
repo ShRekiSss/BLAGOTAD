@@ -1,0 +1,13 @@
+[Plugins]
+# Wobbly Windows запрещены Типиконом: окна твёрды, как монашеское правило.
+wobblywindowsEnabled=false
+# Magic Lamp заменён «Благодатным Светом» (плавное растворение в золоте).
+magiclampEnabled=false
+blurEnabled=true
+fadeEnabled=true
+
+[Effect-Fade]
+Duration=350
+
+[Effect-Blur]
+Strength=8

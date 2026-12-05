@@ -1,0 +1,16 @@
+[Desktop Entry]
+Name=Византийское Золото
+Name[ru]=Византийское Золото — оклад иконы
+Comment=Gold-leaf icon-frame window decoration for СвятOS
+Comment[ru]=Золотой оклад иконы для окон СвятOS
+Type=Service
+ServiceTypes=KWin/Decorations
+X-KDE-Library=aurorae
+X-KDE-PluginInfo-Author=СвятOS Архидиакон
+X-KDE-PluginInfo-Email=svyatos@example.invalid
+X-KDE-PluginInfo-Name=byzantine-gold
+X-KDE-PluginInfo-Version=1.0
+X-KDE-PluginInfo-Website=https://github.com/ShRekiSss/BLAGOTAD
+X-KDE-PluginInfo-License=GPL-3.0
+X-KDE-PluginInfo-EnabledByDefault=true
+X-Plasma-API=aurorae-theme

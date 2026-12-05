@@ -1,0 +1,28 @@
+# Кадильница СвятOS: знак креста arises из дыма.
+Window.SetBackgroundTopColor(0.04, 0.03, 0.02);
+Window.SetBackgroundBottomColor(0.01, 0.01, 0.01);
+
+censer = Text();
+censer.text = "☦";
+censer.font = "Serif";
+censer.fontsize = Window.GetHeight() / 5;
+censer.color = (0.96, 0.82, 0.42, 1.0);
+censer.SetPosition((Window.GetWidth() - censer.GetTextWidth()) / 2, Window.GetHeight() / 3);
+censer.Show();
+
+caption = Text();
+caption.text = "СвятOS — освящение системы";
+caption.font = "Serif";
+caption.fontsize = Window.GetHeight() / 28;
+caption.color = (0.83, 0.68, 0.21, 1.0);
+caption.SetPosition((Window.GetWidth() - caption.GetTextWidth()) / 2, Window.GetHeight() * 2 / 3);
+caption.Show();
+
+angle = 0.0;
+fun refresh_callback() {
+    angle = angle + 0.04;
+    censer.SetPosition((Window.GetWidth() - censer.GetTextWidth()) / 2 + 14 * Math.sin(angle), Window.GetHeight() / 3);
+}
+Plymouth.SetRefreshFunction(refresh_callback);
+Plymouth.SetUpdateStatusFunction(status_callback);
+fun status_callback(status) { caption.text = status; }
