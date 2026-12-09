@@ -106,7 +106,7 @@ touch "$MARKER"
 THEMEEOF
 chmod +x /usr/local/bin/svyatos-theme-setup.sh
 
-mkdir -p /etc/skel/.config/autostart
+mkdir -p "/home/${TARGET_USER}/.config/autostart" /etc/skel/.config/autostart /usr/share/plymouth/themes
 cat > "/home/${TARGET_USER}/.config/autostart/svyatos-theme.desktop" << 'EOF'
 [Desktop Entry]
 Type=Application
