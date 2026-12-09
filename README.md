@@ -1,5 +1,7 @@
 ### ☦ СвятOS (каноническая линия BLAGOTAD)
 
+<p align="center"><img src="branding/logos/blagodat.png" alt="Благодат — логотип СвятOS" width="720"></p>
+
 **СвятOS** — освящённая редакция BLAGOTAD: тот же собор, но по уставу — свободные репозитории, аскеза, Синодик, Типикон и Испрошение Архиерейского Благословения. См. [Устав](docs/SVYATOS-USTAV.md).
 
 Канонические чины: `make svyatos`, `make typicon ARGS="-S mesa"`, `make synodik N=50`, `sudo make install-ustav`. Главный образ — `branding/logos/blagodat.png`.
