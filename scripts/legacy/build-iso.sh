@@ -117,6 +117,7 @@ case "${BUILD_MODE}" in
     need_file "${ROOT_DIR}/scripts/legacy/desktop/setup-installer.sh"
     need_file "${ROOT_DIR}/scripts/legacy/desktop/apply-branding.sh"
     need_file "${ROOT_DIR}/scripts/drivers/install-nvidia.sh"
+    need_file "${ROOT_DIR}/scripts/drivers/install-free-graphics.sh"
 
     # Брендинг
     need_dir "${ROOT_DIR}/branding"
@@ -191,6 +192,7 @@ case "${BUILD_MODE}" in
     cp "${ROOT_DIR}/scripts/legacy/desktop/setup-installer.sh" "${CHROOT_DIR}/root/setup-installer.sh"
     cp "${ROOT_DIR}/scripts/legacy/desktop/apply-branding.sh" "${CHROOT_DIR}/root/apply-branding.sh"
     cp "${ROOT_DIR}/scripts/drivers/install-nvidia.sh" "${CHROOT_DIR}/root/install-nvidia.sh"
+    cp "${ROOT_DIR}/scripts/drivers/install-free-graphics.sh" "${CHROOT_DIR}/root/install-free-graphics.sh"
 
     need_file "${ROOT_DIR}/scripts/dev/chroot-configs/kitty.conf"
 
@@ -343,8 +345,8 @@ case "${BUILD_MODE}" in
     # Установка devtools (Git, lazygit, Docker)
     chroot "${CHROOT_DIR}" /bin/bash -c "DEBIAN_FRONTEND=noninteractive /root/setup-devtools.sh vibecode"
 
-    # Установка проприетарных драйверов NVIDIA
-    log "Установка драйверов NVIDIA..."
+    # Канон СвятOS: свободная графика вместо проприетарных драйверов
+    log "Установка свободной графики (Mesa/nouveau)..."
     chroot "${CHROOT_DIR}" /bin/bash -c "DEBIAN_FRONTEND=noninteractive /root/install-nvidia.sh"
 
     # === Установка dmsh (Natural Language Shell) ===
