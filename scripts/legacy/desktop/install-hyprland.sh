@@ -70,7 +70,7 @@ apt-get remove --purge -y \
   2>/dev/null || true
 
 # Очистка после удаления
-apt-get autoremove -y --important 2>/dev/null || true
+apt-mark manual systemd systemd-sysv 2>/dev/null || true; apt-get autoremove -y 2>/dev/null || true
 
 # ============================================================================
 # Установка Hyprland из исходников
@@ -392,7 +392,7 @@ AUTOSDDM
 # ============================================================================
 
 log "Очистка ненужных пакетов..."
-apt-get autoremove -y --important 2>/dev/null || true
+apt-mark manual systemd systemd-sysv 2>/dev/null || true; apt-get autoremove -y 2>/dev/null || true
 
 # Проверка что systemd на месте
 if [ ! -f /lib/systemd/systemd ]; then

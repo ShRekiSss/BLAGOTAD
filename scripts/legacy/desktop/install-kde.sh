@@ -104,8 +104,10 @@ BACKSPACE="guess"
 KEYBOARDEOF
 
 echo "[desktop/kde] Очистка ненужных пакетов (с защитой systemd)..."
-# Используем --important для защиты критических пакетов
-apt-get autoremove -y --important
+# Типикон: critical packages защищаем через apt-mark, без несовместимого --important
+apt-mark manual systemd systemd-sysv 2>/dev/null || true
+apt-get autoremove -y || true
+apt-get autoclean -y || true
 
 # Проверка что systemd на месте после autoremove
 if [ ! -f /lib/systemd/systemd ]; then
