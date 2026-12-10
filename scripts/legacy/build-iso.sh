@@ -753,12 +753,12 @@ CASPERCONF
       # scripts/casper отсутствует - нужно добавить вручную
       log "Добавление scripts/casper в initrd (workaround для Ubuntu 24.04)..."
       
-      WORK_DIR=$(mktemp -d /tmp/initrd-work-XXXXXX)
+      INITRD_WORK_DIR=$(mktemp -d /tmp/initrd-work-XXXXXX)
       
       # Распаковываем initrd
-      cp --sparse=never "${CHROOT_DIR}/boot/initrd.img.new" "${WORK_DIR}/initrd.img.new"
-      INITRD_FILE="${WORK_DIR}/initrd.img.new"
-      mkdir -p "${WORK_DIR}/initrd-extracted"
+      cp --sparse=never "${CHROOT_DIR}/boot/initrd.img.new" "${INITRD_WORK_DIR}/initrd.img.new"
+      INITRD_FILE="${INITRD_WORK_DIR}/initrd.img.new"
+      mkdir -p "${INITRD_WORK_DIR}/initrd-extracted"
       
       # Определяем формат через file
       INITRD_TYPE=$(file -b "${INITRD_FILE}" | cut -d' ' -f1 | tr '[:upper:]' '[:lower:]')
@@ -767,8 +767,8 @@ CASPERCONF
       # Пробуем разные методы распаковки
       EXTRACTED=false
       for method in "gzip -dc" "xz -dc" "zstd -dc" "lz4 -dc" "cat"; do
-        if (cd "${WORK_DIR}/initrd-extracted" && ${method} "${INITRD_FILE}" | cpio -idm 2>/dev/null); then
-          if [[ -d "${WORK_DIR}/initrd-extracted/scripts" ]] || [[ -d "${WORK_DIR}/initrd-extracted/bin" ]]; then
+        if (cd "${INITRD_WORK_DIR}/initrd-extracted" && ${method} "${INITRD_FILE}" | cpio -idm 2>/dev/null); then
+          if [[ -d "${INITRD_WORK_DIR}/initrd-extracted/scripts" ]] || [[ -d "${INITRD_WORK_DIR}/initrd-extracted/bin" ]]; then
             log "  Распаковка успешна: ${method}"
             EXTRACTED=true
             break
@@ -780,11 +780,11 @@ CASPERCONF
         log "ERROR: Не удалось распаковать initrd!"
         log "  Пробуем универсальный метод..."
         # Универсальный метод - cpio сам определит формат
-        (cd "${WORK_DIR}/initrd-extracted" && cpio -idm < "${INITRD_FILE}" 2>/dev/null) || true
+        (cd "${INITRD_WORK_DIR}/initrd-extracted" && cpio -idm < "${INITRD_FILE}" 2>/dev/null) || true
         
-        if [[ ! -d "${WORK_DIR}/initrd-extracted/scripts" ]] && [[ ! -d "${WORK_DIR}/initrd-extracted/bin" ]]; then
+        if [[ ! -d "${INITRD_WORK_DIR}/initrd-extracted/scripts" ]] && [[ ! -d "${INITRD_WORK_DIR}/initrd-extracted/bin" ]]; then
           log "  FATAL: распаковка не удалась, пропускаем workaround"
-          rm -rf "${WORK_DIR}"
+          rm -rf "${INITRD_WORK_DIR}"
           cd /
         fi
       fi
@@ -792,25 +792,25 @@ CASPERCONF
       # Копируем casper скрипты
       CASPER_SCRIPTS_SRC="${CHROOT_DIR}/usr/share/initramfs-tools/scripts"
       if [[ -d "${CASPER_SCRIPTS_SRC}" ]]; then
-        mkdir -p "${WORK_DIR}/initrd-extracted/scripts"
+        mkdir -p "${INITRD_WORK_DIR}/initrd-extracted/scripts"
         
         if [[ -f "${CASPER_SCRIPTS_SRC}/casper" ]]; then
-          cp "${CASPER_SCRIPTS_SRC}/casper" "${WORK_DIR}/initrd-extracted/scripts/casper"
-          chmod +x "${WORK_DIR}/initrd-extracted/scripts/casper"
+          cp "${CASPER_SCRIPTS_SRC}/casper" "${INITRD_WORK_DIR}/initrd-extracted/scripts/casper"
+          chmod +x "${INITRD_WORK_DIR}/initrd-extracted/scripts/casper"
           log "  OK: scripts/casper добавлен"
         fi
         
         [[ -f "${CASPER_SCRIPTS_SRC}/casper-functions" ]] && \
-          cp "${CASPER_SCRIPTS_SRC}/casper-functions" "${WORK_DIR}/initrd-extracted/scripts/"
+          cp "${CASPER_SCRIPTS_SRC}/casper-functions" "${INITRD_WORK_DIR}/initrd-extracted/scripts/"
         [[ -f "${CASPER_SCRIPTS_SRC}/casper-helpers" ]] && \
-          cp "${CASPER_SCRIPTS_SRC}/casper-helpers" "${WORK_DIR}/initrd-extracted/scripts/"
+          cp "${CASPER_SCRIPTS_SRC}/casper-helpers" "${INITRD_WORK_DIR}/initrd-extracted/scripts/"
       fi
       
       # Запаковываем initrd обратно (gzip)
       rm -f "${CHROOT_DIR}/boot/initrd.img.new"
-      (cd "${WORK_DIR}/initrd-extracted" && find . | cpio --quiet -o -H newc | gzip -9) > "${CHROOT_DIR}/boot/initrd.img.new"
+      (cd "${INITRD_WORK_DIR}/initrd-extracted" && find . | cpio --quiet -o -H newc | gzip -9) > "${CHROOT_DIR}/boot/initrd.img.new"
       
-      rm -rf "${WORK_DIR}"
+      rm -rf "${INITRD_WORK_DIR}"
       cd /
       log "OK: initrd обновлён с scripts/casper"
     fi
@@ -1148,23 +1148,26 @@ else
 fi
 GRUBEMBEDEOF
 
+    GRUB_WORK_DIR=$(mktemp -d /tmp/grub-work-XXXXXX)
+    mkdir -p "${GRUB_WORK_DIR}"
+
     # --- BIOS boot image ---
     grub-mkstandalone \
       --format=i386-pc \
-      --output="${WORK_DIR}/core.img" \
+      --output="${GRUB_WORK_DIR}/core.img" \
       --install-modules="linux normal iso9660 biosdisk memdisk search search_fs_file search_label tar ls part_gpt part_msdos fat ntfs configfile loopback" \
       --modules="linux normal iso9660 biosdisk search search_fs_file search_label configfile part_gpt part_msdos" \
       --locales="" \
       --fonts="" \
       "boot/grub/grub.cfg=${GRUB_EMBED_CFG}"
 
-    cat /usr/lib/grub/i386-pc/cdboot.img "${WORK_DIR}/core.img" \
+    cat /usr/lib/grub/i386-pc/cdboot.img "${GRUB_WORK_DIR}/core.img" \
       > "${IMAGE_DIR}/boot/grub/bios.img"
 
     # --- UEFI boot image ---
     grub-mkstandalone \
       --format=x86_64-efi \
-      --output="${WORK_DIR}/bootx64.efi" \
+      --output="${GRUB_WORK_DIR}/bootx64.efi" \
       --install-modules="linux normal iso9660 search search_fs_file search_label tar ls part_gpt part_msdos fat ntfs configfile loopback" \
       --modules="linux normal iso9660 search search_fs_file search_label configfile part_gpt part_msdos fat" \
       --locales="" \
@@ -1177,10 +1180,10 @@ GRUBEMBEDEOF
     dd if=/dev/zero of="${EFI_IMG}" bs=1M count=4
     mkfs.vfat "${EFI_IMG}"
     mmd -i "${EFI_IMG}" ::/EFI ::/EFI/boot
-    mcopy -i "${EFI_IMG}" "${WORK_DIR}/bootx64.efi" ::/EFI/boot/bootx64.efi
+    mcopy -i "${EFI_IMG}" "${GRUB_WORK_DIR}/bootx64.efi" ::/EFI/boot/bootx64.efi
 
     # Копируем EFI-загрузчик в дерево ISO
-    cp "${WORK_DIR}/bootx64.efi" "${IMAGE_DIR}/EFI/boot/bootx64.efi"
+    cp "${GRUB_WORK_DIR}/bootx64.efi" "${IMAGE_DIR}/EFI/boot/bootx64.efi"
 
     rm -f "${GRUB_EMBED_CFG}"
 
